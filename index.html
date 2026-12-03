@@ -1,10 +1,11 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B3261E">
-<meta name="version" content="0.41.8">
+<meta name="version" content="0.44.2">
 <title>Einsatz FF Velm</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -120,6 +121,13 @@ svg{flex:none}
 .oe td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 .oe td:first-child{font-weight:600;white-space:normal}
 .oe .nach{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border-radius:4px;padding:2px 6px;margin-left:6px}
+.fs{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:3px 10px 3px 3px;border-radius:6px;background:var(--bg);color:var(--muted)}
+.fs b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:5px;background:var(--muted);color:var(--surface);font:700 18px/1 "Barlow Condensed",sans-serif}
+.fs.go{background:#FBEFD6;color:#8A5A00}.fs.go b{background:#C98500;color:#FFFFFF}
+.fs.on{background:var(--soft);color:var(--red)}.fs.on b{background:var(--red);color:var(--on-red)}
+.fs.free{background:var(--ok-soft);color:var(--ok)}.fs.free b{background:var(--ok);color:#FFFFFF}
+.fs.qt{background:#E3ECF7;color:#1F5FAE}.fs.qt b{background:#1F5FAE;color:#FFFFFF}
+.oe .fst{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 /* Gefährliche Stoffe: Reiter, Inhalte */
 .gtabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .gtabs::-webkit-scrollbar{display:none}
@@ -312,9 +320,30 @@ main.bleed .foot-m{padding:0 16px 16px}
 /* Navi in zwei Bildschirmseiten: oben 3D, darunter Route; Scrollen rastet auf eine Seite ein */
 html:has(.nav-card #navOn:not([hidden])){scroll-snap-type:y mandatory}
 .nav-card .m3d-wrap,.nav-card .route{scroll-snap-align:start;scroll-snap-stop:always}
-.nav-card .m3d-wrap{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.nav-card{--fsbar:78px}
+.nav-card .m3d-wrap{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--fsbar))}
+/* Statusleiste (Funkstatus) oben im Navi, bleibt auf 3D- und Routenseite sichtbar */
+html:has(.nav-card #navOn:not([hidden])){scroll-padding-top:calc(env(safe-area-inset-top,0px) + 78px)}
+.fsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:var(--fsbar);display:grid;grid-template-columns:repeat(10,minmax(66px,1fr)) minmax(96px,1.3fr);gap:4px;padding:6px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.fsk.pend{border:3px solid var(--ink);background:var(--surface);color:var(--ink)}
+.fsk.sent[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.fsk:disabled{opacity:.35;cursor:default}
+.fs-send{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:6px;background:var(--red);color:var(--on-red);font-weight:700;font-size:14px;cursor:pointer;line-height:1.1}
+.fs-send svg{width:26px;height:26px}
+.fs-send:disabled{background:var(--bg);color:var(--line);cursor:default}
+.fsbar::-webkit-scrollbar{display:none}
+.fsk{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 4px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;line-height:1.1}
+.fsk b{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.fsk span{max-width:100%;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsk time{font-size:11px;font-weight:700}
+.fsk[aria-pressed="true"]{background:var(--muted);border-color:var(--muted);color:#FFFFFF}
+.fsk[aria-pressed="true"] b{color:inherit}
+.fsk.free[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.fsk.go[aria-pressed="true"]{background:#C98500;border-color:#C98500}
+.fsk.on[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.fsk.qt[aria-pressed="true"]{background:#1F5FAE;border-color:#1F5FAE}
 html:has(.nav-card #navOn:not([hidden])) main .foot-m{scroll-snap-align:end}
-.nav-card .route{box-sizing:border-box;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:360px;display:flex;flex-direction:column;gap:10px;padding:12px 18px 14px}
+.nav-card .route{box-sizing:border-box;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--fsbar));min-height:360px;display:flex;flex-direction:column;gap:10px;padding:12px 18px 14px}
 .nav-card .route-sum{margin:0}
 .route-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
 .nav-card .rmap-wrap{flex:1 1 auto;height:auto;min-height:200px;margin:0}
@@ -591,7 +620,7 @@ main.bleed .lp>.lp-note{order:4;padding:0 18px 14px}
         <div id="yesBox"><h3 class="sub">Angenommen</h3><ul class="plist" id="lYes"></ul></div>
         <div id="noBox"><h3 class="sub">Abgelehnt</h3><ul class="plist" id="lNo"></ul></div>
         <h2 class="oe-h">Beteiligte Organisationseinheiten</h2>
-        <div class="oe-wrap"><table class="oe"><thead><tr><th>Organisationseinheit</th><th>Datum</th><th>Alarmierungszeit</th></tr></thead><tbody id="oeBody"></tbody></table></div>
+        <div class="oe-wrap"><table class="oe"><thead><tr><th>Organisationseinheit</th><th>Datum</th><th>Alarmierungszeit</th><th>Status</th></tr></thead><tbody id="oeBody"></tbody></table></div>
       </div>
     </div>
     <div class="quiet" id="quietView">
@@ -612,14 +641,10 @@ main.bleed .lp>.lp-note{order:4;padding:0 18px 14px}
 <template id="tpl-navigation">
   <section class="card nav-card">
     <div id="navOn" hidden>
+      <div class="fsbar" id="fsBar" role="group" aria-label="Fahrzeugstatus"></div>
       <div class="m3d-wrap">
         <div class="m3d" id="m3d"></div>
         <p class="m3d-msg" id="m3dMsg"></p>
-        <div class="nav-box">
-          <h1 class="nav-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Navigation</h1>
-          <div class="dest"><b id="nAddr"></b><span id="nCity"></span></div>
-          <a class="btn primary" id="nGo" target="_blank" rel="noopener">Route in Google Maps öffnen</a>
-        </div>
         <button class="btn m3d-spin" id="m3dSpin" aria-pressed="true" hidden>Drehung anhalten</button>
         <button class="btn page-jump m3d-down" id="toRoute" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Route</button>
       </div>
@@ -1138,7 +1163,7 @@ main.bleed .lp>.lp-note{order:4;padding:0 18px 14px}
 //# sourceMappingURL=leaflet.js.map
 </script>
 <script>
-const APP_VERSION="0.41.8";
+const APP_VERSION="0.44.2";
 
 /* Google 3D Maps: API-Schlüssel hier eintragen (Demo Key oder eingeschränkter Schlüssel) */
 const GMAPS_KEY="AIzaSyBOoZckhbydayEtdpJ0Nbln0ChDzAy9se0";
@@ -1198,6 +1223,28 @@ const crew=[["Andreas Berger",["GK","ATS"]],["Thomas Huber",["MA","C"]],["Stefan
  ["Klaus Schmid",["GK","C"]],["Sebastian Wolf",[]],["Tobias Lang",["ATS"]]];
 const QN={ATS:"Atemschutz",MA:"Maschinisten",GK:"Gruppenkommandanten",C:"Lenker C"};
 const fmtT=d=>d.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
+/* Eigener Fahrzeugstatus in der Statusleiste des Navi (gilt je Einsatz) */
+let navFs=(()=>{try{return JSON.parse(localStorage.getItem("navFs"));}catch(e){return null;}})();
+let fsPend=null,fsPendT=0,fsMsg=null,fsMsgT=0;
+function renderFsBar(){
+ const bar=$("#fsBar");if(!bar)return;
+ if(navFs&&navFs.for!==alarmStart)navFs=null;
+ bar.innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>{const on=!!navFs&&navFs.s===n,sent=!!fsMsg&&fsMsg.n===n,off=FS_OFF.includes(n);
+  return `<button type="button" class="fsk ${FSC[n]||""}${fsPend===n?" pend":""}${sent?" sent":""}" data-fs="${n}" aria-pressed="${on||sent}"${off?" disabled":""} title="Status ${n}: ${FS[n]}"><b>${n}</b><span>${FSS[n]}</span>${on?`<time>seit ${fmtT(new Date(navFs.t))}</time>`:sent?`<time>gesendet ${fmtT(new Date(fsMsg.t))}</time>`:""}</button>`;}).join("")
+  +`<button type="button" class="fs-send" id="fsSend"${fsPend==null?" disabled":""} aria-label="${fsPend==null?"Erst Status wählen":"Status "+fsPend+" senden"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4l18 8-18 8 3-8z"/></svg>${fsPend==null?"Senden":fsPend+" senden"}</button>`;
+ /* Zwei Schritte wie am Funkgerät: Ziffer wählen, dann senden. Erneut tippen oder 10 s warten bricht ab. */
+ bar.onclick=e=>{
+  if(e.target.closest("#fsSend")){if(fsPend==null)return;clearTimeout(fsPendT);
+   if(FS_MSG.includes(fsPend)){clearTimeout(fsMsgT);fsMsg={n:fsPend,t:Date.now()};fsPend=null;
+    fsMsgT=setTimeout(()=>{fsMsg=null;renderFsBar();},8000);renderFsBar();return;}
+   navFs={s:fsPend,t:Date.now(),for:alarmStart};fsPend=null;
+   try{localStorage.setItem("navFs",JSON.stringify(navFs));}catch(err){}
+   renderFsBar();return;}
+  const k=e.target.closest("[data-fs]");if(!k||k.disabled)return;const n=+k.dataset.fs;
+  clearTimeout(fsPendT);fsPend=fsPend===n?null:n;
+  if(fsPend!=null)fsPendT=setTimeout(()=>{fsPend=null;renderFsBar();},10000);
+  renderFsBar();};
+}
 
 /* Zustand */
 let qf=null,alarm=null,alarmStart=0,resp=[],respTimer=0,clock=0,demoIdx=0,view="alarmierung";
@@ -1416,12 +1463,24 @@ function initGef(){
 
 /* Beteiligte Organisationseinheiten (Beispiel: dritte Feuerwehr wird nachalarmiert) */
 let oe=[],oeTimers=[];
+/* Status nach Funkstatus-Tastatur */
+/* Taste Statusmeldung V2026/01 */
+const FS={0:"quittiert (Q)",1:"ausgerückt (AG)",2:"am Einsatzort eingetroffen (AE)",3:"eingerückt (EG)",4:"einsatzbereit über Funk (EF)",5:"Sprechwunsch an BAZ",6:"manuelle Anforderung Einsatz-SDS",7:"Dienstfahrt (DF)",8:"–",9:"nicht einsatzbereit (NE)"};
+/* Kurzform für die Statusleiste */
+const FSS={0:"Quittiert",1:"Ausgerückt",2:"Am Einsatzort",3:"Eingerückt",4:"Einsatzbereit Funk",5:"Sprechwunsch",6:"Anf. Einsatz-SDS",7:"Dienstfahrt",8:"–",9:"Nicht einsatzbereit"};
+const FSC={0:"qt",1:"go",7:"go",2:"on",3:"free",4:"free"};
+/* 5 und 6 sind Meldungen, kein Fahrzeugzustand; 8 ist nicht belegt */
+const FS_MSG=[5,6],FS_OFF=[8];
+function fsCell(o){if(o.s==null)return '<span class="fs"><b>–</b>Alarmiert</span>';
+ return `<span class="fs ${FSC[o.s]||""}"><b>${o.s}</b>${FS[o.s]}</span><span class="fst">seit ${new Date(o.st).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})}</span>`;}
+function oeSim(o){[[0,3000+Math.random()*9000],[1,18000+Math.random()*20000],[2,60000+Math.random()*60000]]
+ .forEach(([st,ms])=>oeTimers.push(setTimeout(()=>{o.s=st;o.st=new Date();renderOE();},ms)));}
 function renderOE(){const b=$("#oeBody");if(!b||!alarm)return;
- b.innerHTML=oe.map(o=>`<tr><td>${esc(o.name)}${o.nach?'<span class="nach">nachalarmiert</span>':""}</td><td>${o.t.toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"numeric"})}</td><td>${o.t.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</td></tr>`).join("");}
+ b.innerHTML=oe.map(o=>`<tr><td>${esc(o.name)}${o.nach?'<span class="nach">nachalarmiert</span>':""}</td><td>${o.t.toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"numeric"})}</td><td>${o.t.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</td><td>${fsCell(o)}</td></tr>`).join("");}
 function startOE(){oeTimers.forEach(clearTimeout);oeTimers=[];
  const u=alarm.units.split(",").map(s=>s.trim()),f=alarm.first||2;
- oe=u.slice(0,f).map(name=>({name,t:new Date(alarmStart)}));
- u.slice(f).forEach((name,k)=>oeTimers.push(setTimeout(()=>{oe.push({name,t:new Date(),nach:true});renderOE();},20000+k*15000)));}
+ oe=u.slice(0,f).map(name=>({name,t:new Date(alarmStart),s:null}));oe.forEach(oeSim);
+ u.slice(f).forEach((name,k)=>oeTimers.push(setTimeout(()=>{const o={name,t:new Date(),nach:true,s:null};oe.push(o);oeSim(o);renderOE();},20000+k*15000)));}
 
 /* Lageplan für Großeinsätze: Karte mit Symbolen per Drag & Drop */
 const SYM={
@@ -1873,10 +1932,11 @@ function renderAlarm(){
 }
 function renderNav(){
  $("#navOn").hidden=!alarm;$("#navOff").hidden=!!alarm;if(!alarm)return;
- $("#nAddr").textContent=alarm.street;$("#nCity").textContent=alarm.city;
+
  {const jump=sel=>{const el=$(sel);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});};
   $("#toRoute").onclick=()=>jump(".nav-card .route");$("#to3d").onclick=()=>jump(".nav-card .m3d-wrap");}
- $("#nGo").href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(alarm.pos?alarm.pos.lat+","+alarm.pos.lng:alarm.street+", "+alarm.city);
+ renderFsBar();
+
  render3D();
  renderRoute();
 }
@@ -2203,8 +2263,10 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)saveAlarm()
 
 show(location.hash.slice(1)||"alarmierung");
 </script>
+</body>
+</html>
+
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 </script>
-</body>
-</html>
+</body></html>
